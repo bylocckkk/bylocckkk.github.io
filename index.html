@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+    />
+    <title>Fight Night at Epstein and D&#105;ddy</title>
+    <style>
+      a[href*="codesandbox"],
+      [class*="codesandbox" i],
+      [id*="codesandbox" i],
+      [class*="OpenSandbox" i] {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
+      * {
+        margin: 0;
+        box-sizing: border-box;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        touch-action: none;
+      }
+      img {
+        -webkit-user-drag: none;
+        pointer-events: none;
+      }
+      body {
+        background: #000;
+        color: #fff;
+        font-family: "Courier New", monospace;
+        overflow: hidden;
+        height: 100vh;
+        height: 100dvh;
+        position: fixed;
+        inset: 0;
+      }
+      body.shaking {
+        animation: screenShake 0.05s infinite;
+      }
+      @keyframes screenShake {
+        0% {
+          transform: translate(-14px, 10px);
+        }
+        25% {
+          transform: translate(14px, -12px);
+        }
+        50% {
+          transform: translate(-10px, -14px);
+        }
+        75% {
+          transform: translate(12px, 14px);
+        }
+        100% {
+          transform: translate(-14px, 6px);
+        }
+      }
+      #static {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.12;
+        pointer-events: none;
+        z-index: 80;
+      }
+      #vignette {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 75;
+        background: radial-gradient(
+          circle,
+          transparent 35%,
+          rgba(20, 0, 0, 0.98) 100%
+        );
+      }
+      #flashFace {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 85;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        background: rgba(0, 0, 0, 0.5);
+      }
+      #flashFace img {
+        height: 100dvh;
+        filter: grayscale(1) contrast(2.4) brightness(0.65);
+      }
+      #blackout {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #000;
+        z-index: 70;
+        pointer-events: none;
+      }
+      #warning {
+        position: fixed;
+        inset: 0;
+        background: #000;
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        text-align: center;
+        transition: opacity 0.6s cubic-bezier(0.32, 0.72, 0, 1),
+          transform 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      #warning.hide {
+        opacity: 0;
+        transform: scale(1.08);
+        pointer-events: none;
+      }
+      #warnText {
+        font-size: 28px;
+        color: #fff;
+        opacity: 0.9;
+        letter-spacing: 2px;
+      }
+      #limited {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #000;
+        z-index: 95;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        cursor: pointer;
+        padding: 24px;
+        opacity: 0;
+        transform: scale(0.96);
+        transition: opacity 0.6s cubic-bezier(0.32, 0.72, 0, 1),
+          transform 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      #limited.open {
+        opacity: 1;
+        transform: scale(1);
+      }
+      #limited.hide {
+        opacity: 0;
+        transform: scale(1.06);
+      }
+      #limited h1 {
+        font-size: 40px;
+        letter-spacing: 8px;
+        color: red;
+      }
+      #limited p {
+        margin-top: 22px;
+        font-size: 19px;
+        line-height: 1.8;
+        opacity: 0.85;
+      }
+      #menu {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #000;
+        overflow: hidden;
+        opacity: 0;
+        transform: scale(0.96);
+        transition: opacity 0.7s cubic-bezier(0.32, 0.72, 0, 1),
+          transform 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      #menu.open {
+        opacity: 1;
+        transform: scale(1);
+      }
+      #menuBg {
+        position: absolute;
+        inset: -5% -20%;
+        background: radial-gradient(circle at 35% 40%, #2a0505, #000 55%),
+          radial-gradient(circle at 80% 40%, #111, #000 55%);
+      }
+      #menuWrap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 170%;
+        height: 100%;
+        will-change: transform;
+      }
+      .person {
+        position: absolute;
+        top: 8%;
+        height: 80dvh;
+        filter: grayscale(1) contrast(1.5) brightness(0.8);
+        will-change: transform, opacity, filter;
+      }
+      #pEpstein {
+        left: 38%;
+      }
+      #pDiddy {
+        left: 72%;
+      }
+      .nameTag {
+        position: absolute;
+        bottom: 4%;
+        font-size: 20px;
+        letter-spacing: 6px;
+        opacity: 0.8;
+      }
+      #tagEpstein {
+        left: 41%;
+      }
+      #tagDiddy {
+        left: 76%;
+      }
+      #title {
+        position: absolute;
+        left: 4%;
+        top: 4%;
+        font-size: 34px;
+        line-height: 1.05;
+        z-index: 7;
+        color: #fff;
+      }
+      #options {
+        position: absolute;
+        left: 4%;
+        bottom: 11%;
+        font-size: 24px;
+        line-height: 1.55;
+        z-index: 100;
+      }
+      .opt {
+        cursor: pointer;
+        opacity: 0.85;
+        padding: 2px 0;
+      }
+      .opt:active {
+        opacity: 1;
+        color: #f66;
+      }
+      #madeby {
+        position: absolute;
+        left: 4%;
+        bottom: 3%;
+        z-index: 100;
+        font-size: 15px;
+      }
+      #brandMenu {
+        position: absolute;
+        right: 2%;
+        bottom: 3%;
+        letter-spacing: 4px;
+        z-index: 100;
+        font-size: 13px;
+      }
+      @media (max-height: 500px) {
+        #title {
+          font-size: 23px;
+          top: 5%;
+          line-height: 1.08;
+        }
+        #options {
+          font-size: 19px;
+          line-height: 1.45;
+          bottom: 13%;
+        }
+        #madeby {
+          font-size: 13px;
+          bottom: 4%;
+        }
+        .person {
+          top: 4%;
+          height: 88dvh;
+        }
+        .nameTag {
+          font-size: 16px;
+          bottom: 5%;
+        }
+        #limited h1 {
+          font-size: 28px;
+        }
+        #limited p {
+          font-size: 16px;
+          margin-top: 14px;
+        }
+      }
+      .panel {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.96);
+        z-index: 40;
+        padding: 24px 6%;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(40px) scale(0.97);
+        border-radius: 28px;
+        transition: opacity 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+          transform 0.5s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.5s;
+      }
+      .panel.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+        border-radius: 0;
+      }
+      .back {
+        position: absolute;
+        left: 6%;
+        bottom: 5%;
+        font-size: 24px;
+        cursor: pointer;
+        padding: 10px;
+      }
+      .card {
+        display: inline-block;
+        border: 2px solid #555;
+        padding: 10px;
+        width: 140px;
+        text-align: center;
+        cursor: pointer;
+        margin-right: 12px;
+      }
+      .card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        filter: grayscale(1) contrast(1.6);
+      }
+      #settings {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+          Helvetica, Arial, sans-serif;
+        background: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(28px) saturate(1.4);
+        -webkit-backdrop-filter: blur(28px) saturate(1.4);
+        padding: 0;
+        overflow: hidden;
+        transform: translateY(100%) scale(0.98);
+        border-radius: 38px 38px 0 0;
+        transition: transform 0.65s cubic-bezier(0.32, 0.72, 0, 1),
+          opacity 0.45s ease, visibility 0.65s,
+          border-radius 0.65s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      #settings.open {
+        transform: translateY(0) scale(1);
+        border-radius: 0;
+      }
+      #settings .sheet {
+        height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 18px 20px 110px;
+        background: radial-gradient(
+            circle at 50% -10%,
+            rgba(120, 0, 0, 0.35),
+            transparent 45%
+          ),
+          linear-gradient(#050505, #000);
+      }
+      #settings .grabber {
+        width: 42px;
+        height: 5px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.28);
+        margin: 0 auto 22px;
+      }
+      #settings h1 {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      #settings .sub {
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 15px;
+        margin: 6px 0 26px;
+      }
+      #settings .group {
+        background: rgba(28, 28, 30, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 22px;
+        overflow: hidden;
+        margin-bottom: 22px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+        opacity: 0;
+        transform: translateY(26px) scale(0.98);
+        transition: opacity 0.55s ease,
+          transform 0.65s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      #settings.open .group {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      #settings .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 17px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      #settings .row:last-child {
+        border-bottom: 0;
+      }
+      #settings .label {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      #settings .desc {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.42);
+        margin-top: 3px;
+        line-height: 1.35;
+      }
+      #settings .value {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.5);
+        min-width: 44px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      #settings .icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        background: #0a0a0a;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        color: rgba(255, 255, 255, 0.78);
+      }
+      #settings .icon svg {
+        width: 19px;
+        height: 19px;
+        display: block;
+      }
+      #settings .left {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+      }
+      #settings input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: min(46vw, 260px);
+        height: 6px;
+        border-radius: 99px;
+        background: linear-gradient(
+          to right,
+          #ff3b30 var(--fill, 40%),
+          rgba(255, 255, 255, 0.16) var(--fill, 40%)
+        );
+        outline: none;
+      }
+      #settings input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 3px 14px rgba(0, 0, 0, 0.65);
+        transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      #settings input[type="range"]:active::-webkit-slider-thumb {
+        transform: scale(1.22);
+      }
+      .switch {
+        position: relative;
+        width: 54px;
+        height: 32px;
+        flex: 0 0 auto;
+        cursor: pointer;
+      }
+      .switch input {
+        display: none;
+      }
+      .switch span {
+        position: absolute;
+        inset: 0;
+        border-radius: 99px;
+        background: rgba(120, 120, 128, 0.36);
+        transition: background 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      .switch span:before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+        transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+          width 0.2s ease;
+      }
+      .switch input:checked + span {
+        background: #ff3b30;
+      }
+      .switch input:checked + span:before {
+        transform: translateX(22px);
+      }
+      .switch:active span:before {
+        width: 34px;
+      }
+      .switch:active input:checked + span:before {
+        transform: translateX(16px);
+      }
+      #settings .back {
+        left: 20px;
+        bottom: calc(18px + env(safe-area-inset-bottom));
+        right: 20px;
+        text-align: center;
+        font: 700 17px -apple-system, Helvetica, Arial, sans-serif;
+        background: rgba(44, 44, 46, 0.9);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 16px;
+        transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      #settings .back:active {
+        transform: scale(0.97);
+      }
+      @media (max-height: 500px) {
+        #settings .sheet {
+          padding-top: 10px;
+        }
+        #settings h1 {
+          font-size: 26px;
+        }
+        #settings .sub {
+          margin-bottom: 14px;
+        }
+        #settings .row {
+          padding: 12px 16px;
+        }
+      }
+      #game {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        background: #000;
+        overflow: hidden;
+        opacity: 0;
+        transform: scale(1.04);
+        transition: opacity 0.8s cubic-bezier(0.32, 0.72, 0, 1),
+          transform 0.8s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      #game.open {
+        opacity: 1;
+        transform: scale(1);
+      }
+      #officeWrap {
+        position: absolute;
+        top: 0;
+        left: -15%;
+        width: 130%;
+        height: 100%;
+        transition: left 0.12s linear;
+      }
+      #office {
+        position: absolute;
+        inset: 0;
+        background: url("https://commons.wikimedia.org/wiki/Special:FilePath/Little_St_James_Island_%289123420726%29.jpg?width=1400")
+          center/cover;
+        filter: brightness(0.18) saturate(0.3) contrast(1.5);
+      }
+      #desk {
+        position: absolute;
+        left: 32%;
+        bottom: 0;
+        width: 36%;
+        height: 28%;
+        background: linear-gradient(#2a1c10, #050202);
+        border-top: 8px solid #3a2110;
+        z-index: 5;
+        text-align: center;
+        padding-top: 10px;
+        font-size: 34px;
+      }
+      #fan {
+        display: inline-block;
+        animation: spin 0.18s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .poster {
+        position: absolute;
+        top: 12%;
+        width: 80px;
+        border: 3px solid #555;
+        filter: grayscale(1) brightness(0.55) contrast(1.6);
+        z-index: 4;
+      }
+      #posterL {
+        left: 34%;
+      }
+      #posterR {
+        right: 34%;
+      }
+      .doorway {
+        position: absolute;
+        top: 6%;
+        width: 17%;
+        height: 82%;
+        background: #010101;
+        border: 6px solid #222;
+        z-index: 3;
+        overflow: hidden;
+      }
+      #doorwayL {
+        left: 2%;
+      }
+      #doorwayR {
+        right: 2%;
+      }
+      .doorway img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(1) contrast(1.9);
+        display: none;
+      }
+      .eyes {
+        position: absolute;
+        top: 32%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 26px;
+        letter-spacing: 18px;
+        color: #fff;
+        text-shadow: 0 0 22px #fff, 0 0 40px red;
+        display: none;
+        z-index: 5;
+      }
+      .shutter {
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          0deg,
+          #3a3a3a 0 28px,
+          #111 28px 34px
+        );
+        transform: translateY(-102%);
+        transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+        z-index: 6;
+      }
+      .shutter.closed {
+        transform: translateY(0);
+      }
+      .ctrl {
+        position: absolute;
+        top: 34%;
+        z-index: 30;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      #ctrlL {
+        left: 20%;
+      }
+      #ctrlR {
+        right: 20%;
+      }
+      button {
+        background: #0a0a0a;
+        color: #fff;
+        border: 2px solid #999;
+        font-family: inherit;
+        font-size: 15px;
+        padding: 12px 8px;
+        cursor: pointer;
+        width: 82px;
+      }
+      button:active {
+        transform: scale(0.94);
+      }
+      button.on {
+        background: #900;
+      }
+      button.lightOn {
+        background: #ffdf6b;
+        color: #000;
+      }
+      button.broken {
+        opacity: 0.35;
+        border-color: #500;
+        color: #f66;
+      }
+      #hud {
+        position: absolute;
+        top: 12px;
+        right: 18px;
+        font-size: 24px;
+        z-index: 40;
+        text-align: right;
+        text-shadow: 2px 2px #000;
+      }
+      #powerBox {
+        position: absolute;
+        left: 16px;
+        bottom: 68px;
+        font-size: 17px;
+        z-index: 40;
+        text-shadow: 2px 2px #000;
+      }
+      #usage {
+        color: #7f7;
+        letter-spacing: 3px;
+      }
+      #phone {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%) translateY(-16px);
+        top: 14px;
+        width: 70%;
+        background: rgba(0, 0, 0, 0.88);
+        border: 1px solid #800;
+        padding: 10px 16px;
+        z-index: 45;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+        text-align: center;
+        color: #fcc;
+        border-radius: 16px;
+      }
+      #phone.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+      }
+      #camBar {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 8px;
+        z-index: 50;
+        width: 70%;
+        max-width: 420px;
+        height: 46px;
+        font-size: 18px;
+      }
+      #camView {
+        position: absolute;
+        inset: 10px;
+        background: #000;
+        border: 3px solid #555;
+        z-index: 48;
+        overflow: hidden;
+        border-radius: 24px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(70px) scale(0.94);
+        transform-origin: 50% 100%;
+        transition: opacity 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+          transform 0.5s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.5s,
+          border-radius 0.5s;
+      }
+      #camView.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+        border-radius: 6px;
+      }
+      #camView .bg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.3) grayscale(0.9) contrast(1.6);
+      }
+      #camName {
+        position: absolute;
+        top: 12px;
+        left: 14px;
+        font-size: 20px;
+        z-index: 49;
+        text-shadow: 2px 2px #000;
+      }
+      #rec {
+        position: absolute;
+        top: 12px;
+        right: 14px;
+        color: red;
+        font-size: 18px;
+        z-index: 49;
+        animation: blink 0.5s infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0.05;
+        }
+      }
+      #camWho {
+        position: absolute;
+        bottom: 60px;
+        left: 36%;
+        display: flex;
+        gap: 10px;
+        z-index: 49;
+      }
+      #camWho img {
+        height: 52dvh;
+        filter: grayscale(1) contrast(2) brightness(0.75);
+      }
+      #signalLost {
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: #000;
+        z-index: 52;
+        align-items: center;
+        justify-content: center;
+        font-size: 34px;
+        color: #f44;
+      }
+      #map {
+        position: absolute;
+        right: 10px;
+        bottom: 50px;
+        width: 170px;
+        background: rgba(0, 0, 0, 0.9);
+        border: 2px solid #666;
+        padding: 7px;
+        z-index: 53;
+        border-radius: 14px;
+      }
+      #map button {
+        width: 100%;
+        margin: 2px 0;
+        padding: 8px;
+        font-size: 13px;
+      }
+      #map button.on {
+        background: #fff;
+        color: #000;
+      }
+      #end {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #000;
+        z-index: 100;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      #night {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at 50% 45%, #160000, #000 68%);
+        z-index: 100;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+      }
+      #night .nightEyes {
+        position: absolute;
+        top: 22%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 34px;
+        letter-spacing: 70px;
+        color: #fff;
+        text-shadow: 0 0 24px #fff, 0 0 55px red;
+        animation: nightEyes 2.6s ease-in-out infinite;
+      }
+      @keyframes nightEyes {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        35%,
+        55% {
+          opacity: 0.9;
+        }
+        60% {
+          opacity: 0;
+        }
+        72% {
+          opacity: 0.7;
+        }
+        80% {
+          opacity: 0;
+        }
+      }
+      #night h1 {
+        font-size: 74px;
+        letter-spacing: 6px;
+        color: #fff;
+        animation: clockFlicker 2.8s linear infinite,
+          nightZoom 2.8s ease-out forwards;
+        text-shadow: 3px 0 red, -3px 0 #0ff;
+      }
+      @keyframes nightZoom {
+        from {
+          transform: scale(0.82);
+        }
+        to {
+          transform: scale(1.08);
+        }
+      }
+      @keyframes clockFlicker {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        7% {
+          opacity: 0.15;
+        }
+        9% {
+          opacity: 1;
+        }
+        18% {
+          opacity: 0.4;
+        }
+        20% {
+          opacity: 1;
+        }
+        43% {
+          opacity: 1;
+        }
+        45% {
+          opacity: 0.05;
+        }
+        47% {
+          opacity: 1;
+          color: red;
+        }
+        49% {
+          opacity: 0.3;
+        }
+        51% {
+          opacity: 1;
+          color: #fff;
+        }
+        78% {
+          opacity: 0.55;
+        }
+        80% {
+          opacity: 1;
+        }
+      }
+      #night .nightNum {
+        margin-top: 18px;
+        font-size: 26px;
+        letter-spacing: 8px;
+        color: #f44;
+        animation: clockFlicker 1.9s linear infinite;
+      }
+      #night .nightFace {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        animation: nightFaceFlash 2.8s linear forwards;
+      }
+      #night .nightFace img {
+        height: 100dvh;
+        filter: grayscale(1) contrast(2.8) brightness(0.5);
+      }
+      @keyframes nightFaceFlash {
+        0%,
+        62% {
+          opacity: 0;
+        }
+        64%,
+        68% {
+          opacity: 0.55;
+        }
+        70%,
+        100% {
+          opacity: 0;
+        }
+      }
+      @media (max-height: 500px) {
+        #night h1 {
+          font-size: 52px;
+        }
+        #night .nightNum {
+          font-size: 20px;
+        }
+        #night .nightEyes {
+          top: 14%;
+          font-size: 24px;
+          letter-spacing: 48px;
+        }
+      }
+      #jump {
+        display: none;
+        position: fixed;
+        inset: -40px;
+        z-index: 200;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #000;
+        animation: jumpBg 0.09s infinite;
+      }
+      @keyframes jumpBg {
+        0% {
+          background: #000;
+        }
+        30% {
+          background: #400;
+        }
+        55% {
+          background: #000;
+        }
+        75% {
+          background: #700;
+        }
+        100% {
+          background: #100;
+        }
+      }
+      #jump img {
+        height: 115dvh;
+        max-width: none;
+        animation: jumpFace 1.15s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+        will-change: transform, filter;
+      }
+      @keyframes jumpFace {
+        0% {
+          transform: scale(0.55) translateY(70px) rotate(-6deg);
+          filter: grayscale(1) contrast(2.6) brightness(0.35);
+        }
+        12% {
+          transform: scale(1.25) translate(-46px, -28px) rotate(5deg);
+          filter: grayscale(1) contrast(3) brightness(1.25);
+        }
+        24% {
+          transform: scale(1.45) translate(52px, 34px) rotate(-7deg);
+          filter: invert(1) grayscale(1) contrast(3);
+        }
+        36% {
+          transform: scale(1.65) translate(-58px, 18px) rotate(6deg);
+          filter: grayscale(1) contrast(3.2) brightness(0.7);
+        }
+        48% {
+          transform: scale(1.85) translate(44px, -40px) rotate(-5deg);
+          filter: invert(1) contrast(3);
+        }
+        60% {
+          transform: scale(2.05) translate(-34px, -20px) rotate(4deg);
+          filter: grayscale(1) contrast(3.4) brightness(1.35);
+        }
+        75% {
+          transform: scale(2.3) translate(28px, 26px) rotate(-4deg);
+          filter: grayscale(1) contrast(3) brightness(0.55);
+        }
+        100% {
+          transform: scale(2.7) translate(0, -10px) rotate(2deg);
+          filter: grayscale(1) contrast(3.5) brightness(1.1);
+        }
+      }
+      #jump .jumpEyes {
+        position: absolute;
+        top: 34%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 70px;
+        letter-spacing: 90px;
+        color: #fff;
+        text-shadow: 0 0 35px #fff, 0 0 70px red;
+        animation: jumpEyes 0.12s infinite;
+        z-index: 2;
+      }
+      @keyframes jumpEyes {
+        0% {
+          opacity: 1;
+          transform: translateX(-54%) scale(1);
+        }
+        50% {
+          opacity: 0.25;
+          transform: translateX(-46%) scale(1.2);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(-50%) scale(1.05);
+        }
+      }
+    </style>
+    <script>
+      function killSandboxBtn() {
+        document.querySelectorAll("a,button,div,span").forEach(function (el) {
+          if (
+            el.children.length === 0 &&
+            el.textContent.trim() === "Open Sandbox"
+          ) {
+            var p = el;
+            for (
+              var i = 0;
+              i < 4 && p.parentElement && p.parentElement !== document.body;
+              i++
+            )
+              p = p.parentElement;
+            p.remove();
+          }
+        });
+      }
+      new MutationObserver(killSandboxBtn).observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+      });
+      setInterval(killSandboxBtn, 300);
+    </script>
+  </head>
+  <body oncontextmenu="return false">
+    <canvas id="static"></canvas>
+    <div id="vignette"></div>
+    <div id="blackout"></div>
+    <div id="flashFace"><img id="flashImg" /></div>
+    <div id="warning"><div id="warnText">good luck kid</div></div>
+    <div id="limited">
+      <h1>LIMITED</h1>
+      <p>this game is not finished yet<br />more updates coming soon</p>
+    </div>
+    <div id="menu">
+      <div id="menuBg"></div>
+      <div id="menuWrap">
+        <div id="title">
+          Fight<br />Night<br />at Epstein<br />and D&#105;ddy
+        </div>
+        <img
+          class="person"
+          id="pEpstein"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Jeffrey_Epstein_mug_shot.jpg?width=512"
+        />
+        <img
+          class="person"
+          id="pDiddy"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Sean_Combs_in_2023.png?width=512"
+        />
+        <div class="nameTag" id="tagEpstein">EPSTEIN</div>
+        <div class="nameTag" id="tagDiddy">D&#105;DDY</div>
+        <div id="options">
+          <div class="opt" id="bNew">New Game</div>
+          <div class="opt" id="bCont">Continue</div>
+          <div class="opt" id="bExtra">Extras</div>
+          <div class="opt" id="bSound">Sound Settings</div>
+        </div>
+        <div id="madeby">Made by: bylockkk</div>
+      </div>
+      <div id="brandMenu">BRANDLOCKKK</div>
+    </div>
+    <div id="extras" class="panel">
+      <h1>EXTRAS</h1>
+      <br />
+      <div
+        class="card"
+        data-img="https://commons.wikimedia.org/wiki/Special:FilePath/Jeffrey_Epstein_mug_shot.jpg?width=800"
+      >
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Jeffrey_Epstein_mug_shot.jpg?width=512"
+        />
+        <h3>EPSTEIN</h3>
+      </div>
+      <div
+        class="card"
+        data-img="https://commons.wikimedia.org/wiki/Special:FilePath/Sean_Combs_in_2023.png?width=800"
+      >
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Sean_Combs_in_2023.png?width=512"
+        />
+        <h3>D&#105;DDY</h3>
+      </div>
+      <div class="back" id="back1">Back</div>
+    </div>
+    <div id="settings" class="panel">
+      <div class="sheet">
+        <div class="grabber"></div>
+        <h1>Sound</h1>
+        <div class="sub">BRANDLOCKKK AUDIO</div>
+        <div class="group">
+          <div class="row">
+            <div class="left">
+              <div class="icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 9v6h4l5 4V5L8 9H4z"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                  <path d="M16 9c1.2 1.7 1.2 4.3 0 6" />
+                  <path d="M18.5 6.5c2.4 3.2 2.4 7.8 0 11" />
+                </svg>
+              </div>
+              <div>
+                <div class="label">Master Volume</div>
+                <div class="desc">Everything in the game</div>
+              </div>
+            </div>
+            <input
+              type="range"
+              id="masterSlider"
+              min="0"
+              max="100"
+              value="40"
+            />
+            <div class="value" id="masterVal">40%</div>
+          </div>
+          <div class="row">
+            <div class="left">
+              <div class="icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 9v6h4l5 4V5L8 9H4z"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                  <path d="M16 9l6 6M22 9l-6 6" />
+                </svg>
+              </div>
+              <div>
+                <div class="label">Mute All</div>
+                <div class="desc">Silence everything</div>
+              </div>
+            </div>
+            <label class="switch"
+              ><input type="checkbox" id="muteToggle" /><span></span
+            ></label>
+          </div>
+        </div>
+      </div>
+      <div class="back" id="back2">Done</div>
+    </div>
+    <div id="game">
+      <div id="officeWrap">
+        <div id="office"></div>
+        <div class="doorway" id="doorwayL">
+          <div class="eyes" id="eyesL">● ●</div>
+          <img
+            id="imgLeft"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Jeffrey_Epstein_mug_shot.jpg?width=512"
+          />
+          <div class="shutter" id="shutL"></div>
+        </div>
+        <div class="doorway" id="doorwayR">
+          <div class="eyes" id="eyesR">● ●</div>
+          <img
+            id="imgRight"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Sean_Combs_in_2023.png?width=512"
+          />
+          <div class="shutter" id="shutR"></div>
+        </div>
+        <img
+          class="poster"
+          id="posterL"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Jeffrey_Epstein_mug_shot.jpg?width=300"
+        />
+        <img
+          class="poster"
+          id="posterR"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Sean_Combs_in_2023.png?width=300"
+        />
+        <div id="desk">
+          <span id="fan">✦</span>
+          <div style="font-size: 12px">BRANDLOCKKK SECURITY</div>
+        </div>
+      </div>
+      <div class="ctrl" id="ctrlL">
+        <button id="doorL">DOOR</button><button id="lightL">LIGHT</button>
+      </div>
+      <div class="ctrl" id="ctrlR">
+        <button id="doorR">DOOR</button><button id="lightR">LIGHT</button>
+      </div>
+      <div id="phone"></div>
+      <div id="hud">
+        <div id="clock">12 AM</div>
+        <div id="nightHud">Night 1</div>
+      </div>
+      <div id="powerBox">
+        Power left: <span id="power">100</span>%<br />Usage:
+        <span id="usage">▮</span>
+      </div>
+      <div id="camView">
+        <img
+          class="bg"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Little_St_James_Island_%289123420726%29.jpg?width=1400"
+        />
+        <div id="camName">CAM 1A - BEACH</div>
+        <div id="rec">● REC</div>
+        <div id="camWho"></div>
+        <div id="signalLost">SIGNAL LOST</div>
+        <div id="map">
+          <button data-cam="0">CAM 1A BEACH</button
+          ><button data-cam="1">CAM 1B TEMPLE</button
+          ><button data-cam="2">CAM 2 POOL</button
+          ><button data-cam="3">CAM 3 DOCK</button
+          ><button data-cam="4">CAM 4 HALL</button>
+        </div>
+      </div>
+      <button id="camBar">▲ CAMERAS ▲</button>
+    </div>
+    <div id="jump"></div>
+    <div id="night"></div>
+    <div id="end">
+      <h1 id="endText"></h1>
+      <p>Tap to go to menu</p>
+    </div>
+    <script>
+      document.addEventListener("contextmenu", (e) => e.preventDefault());
+      document.addEventListener("selectstart", (e) => e.preventDefault());
+      document.addEventListener("dragstart", (e) => e.preventDefault());
+      document.addEventListener("copy", (e) => e.preventDefault());
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          let k = e.key.toLowerCase();
+          if (
+            e.key === "F12" ||
+            ((e.ctrlKey || e.metaKey) &&
+              e.shiftKey &&
+              ["i", "j", "c"].includes(k)) ||
+            ((e.ctrlKey || e.metaKey) && ["u", "s", "a"].includes(k))
+          ) {
+            e.preventDefault();
+            return false;
+          }
+        },
+        true
+      );
+      let c = document.getElementById("static"),
+        x = c.getContext("2d"),
+        staticBoost = 1;
+      c.width = innerWidth / 3;
+      c.height = innerHeight / 3;
+      setInterval(() => {
+        let i = x.createImageData(c.width, c.height);
+        for (let j = 0; j < i.data.length; j += 4) {
+          let v = Math.random() * 255;
+          i.data[j] = i.data[j + 1] = i.data[j + 2] = v;
+          i.data[j + 3] = 255;
+        }
+        x.putImageData(i, 0, 0);
+        c.style.opacity = 0.09 * staticBoost;
+      }, 40);
+      const EP =
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Jeffrey_Epstein_mug_shot.jpg?width=800";
+      const DI =
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Sean_Combs_in_2023.png?width=800";
+      let audio,
+        gain,
+        muted = false,
+        masterVol = 0.4;
+      function updateGain() {
+        if (gain) gain.gain.value = muted ? 0 : masterVol * 0.07;
+      }
+      function sound() {
+        try {
+          audio = new AudioContext();
+          gain = audio.createGain();
+          let b = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate),
+            d = b.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+          let s = audio.createBufferSource();
+          s.buffer = b;
+          s.loop = true;
+          s.connect(gain);
+          gain.connect(audio.destination);
+          s.start();
+          updateGain();
+        } catch (e) {}
+      }
+      function tone(f, t = 0.15, type = "square", v = 0.15, slide = 0) {
+        if (!audio || muted) return;
+        let o = audio.createOscillator(),
+          g = audio.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f, audio.currentTime);
+        if (slide)
+          o.frequency.exponentialRampToValueAtTime(
+            slide,
+            audio.currentTime + t
+          );
+        g.gain.setValueAtTime(masterVol * v, audio.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + t);
+        o.connect(g);
+        g.connect(audio.destination);
+        o.start();
+        o.stop(audio.currentTime + t);
+      }
+      function noiseBurst(t = 1.1, v = 1) {
+        if (!audio || muted) return;
+        let b = audio.createBuffer(1, audio.sampleRate * t, audio.sampleRate),
+          d = b.getChannelData(0);
+        for (let i = 0; i < d.length; i++)
+          d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+        let s = audio.createBufferSource();
+        s.buffer = b;
+        let g = audio.createGain();
+        g.gain.value = masterVol * v;
+        let f = audio.createBiquadFilter();
+        f.type = "highpass";
+        f.frequency.value = 400;
+        s.connect(f);
+        f.connect(g);
+        g.connect(audio.destination);
+        s.start();
+      }
+      function beep(f = 600) {
+        tone(f, 0.12);
+      }
+      function scream() {
+        noiseBurst(1.15, 1.4);
+        tone(2200, 1.15, "sawtooth", 1, 40);
+        tone(1600, 1.15, "square", 0.9, 55);
+        tone(900, 1.1, "sawtooth", 0.9, 30);
+        tone(2800, 0.7, "square", 0.6, 300);
+        setTimeout(() => {
+          tone(1900, 0.6, "sawtooth", 0.8, 45);
+          noiseBurst(0.6, 1);
+        }, 180);
+        if (navigator.vibrate) navigator.vibrate([220, 60, 320]);
+      }
+      function whisper() {
+        tone(150 + Math.random() * 350, 0.8, "sine", 0.18, 70);
+      }
+      function heartbeat() {
+        tone(52, 0.2, "sine", 0.9);
+        setTimeout(() => tone(48, 0.18, "sine", 0.7), 200);
+      }
+      function jump(src) {
+        let j = document.getElementById("jump");
+        j.innerHTML = '<img src="' + src + '"><div class="jumpEyes">● ●</div>';
+        j.style.display = "flex";
+        document.body.classList.add("shaking");
+        scream();
+        staticBoost = 6;
+        setTimeout(() => {
+          j.style.display = "none";
+          j.innerHTML = "";
+          document.body.classList.remove("shaking");
+          staticBoost = 1;
+        }, 1250);
+      }
+      function flash(src, ms = 220) {
+        flashImg.src = src;
+        flashFace.style.display = "flex";
+        whisper();
+        setTimeout(() => (flashFace.style.display = "none"), ms);
+      }
+      function closeP() {
+        extras.classList.remove("open");
+        settings.classList.remove("open");
+      }
+      function showPhone(txt, ms = 7000) {
+        phone.textContent = txt;
+        phone.classList.add("open");
+        setTimeout(() => phone.classList.remove("open"), ms);
+      }
+      function openMenu() {
+        menu.style.display = "block";
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => menu.classList.add("open"))
+        );
+        setMenuPan(0);
+      }
+      let targetPan = 0,
+        currentPan = 0;
+      function animateMenu() {
+        currentPan += (targetPan - currentPan) * 0.065;
+        if (Math.abs(targetPan - currentPan) < 0.0005) currentPan = targetPan;
+        let p = currentPan;
+        menuWrap.style.transform = "translateX(" + -p * 41.2 + "%)";
+        menuBg.style.transform = "translateX(" + -p * 6 + "%)";
+        let epFocus = 1 - p,
+          diFocus = p;
+        pEpstein.style.transform =
+          "scale(" +
+          (0.9 + epFocus * 0.12) +
+          ") translateY(" +
+          (1 - epFocus) * 18 +
+          "px)";
+        pEpstein.style.opacity = 0.35 + epFocus * 0.55;
+        pEpstein.style.filter =
+          "grayscale(1) contrast(1.5) brightness(" +
+          (0.55 + epFocus * 0.35) +
+          ") blur(" +
+          (1 - epFocus) * 3 +
+          "px)";
+        tagEpstein.style.opacity = epFocus;
+        pDiddy.style.transform =
+          "scale(" +
+          (0.9 + diFocus * 0.12) +
+          ") translateY(" +
+          (1 - diFocus) * 18 +
+          "px)";
+        pDiddy.style.opacity = 0.35 + diFocus * 0.55;
+        pDiddy.style.filter =
+          "grayscale(1) contrast(1.5) brightness(" +
+          (0.55 + diFocus * 0.35) +
+          ") blur(" +
+          (1 - diFocus) * 3 +
+          "px)";
+        tagDiddy.style.opacity = diFocus;
+        title.style.opacity = 1 - p * 0.35;
+        options.style.opacity = 1 - p * 0.25;
+        requestAnimationFrame(animateMenu);
+      }
+      requestAnimationFrame(animateMenu);
+      function setMenuPan(p) {
+        targetPan = Math.max(0, Math.min(1, p));
+      }
+      document.addEventListener(
+        "wheel",
+        (e) => {
+          if (
+            menu.style.display !== "block" ||
+            settings.classList.contains("open")
+          )
+            return;
+          e.preventDefault();
+          setMenuPan(targetPan + (e.deltaY + e.deltaX) * 0.0009);
+        },
+        { passive: false }
+      );
+      let dragging = false,
+        lastX = 0,
+        startX = 0,
+        moved = 0;
+      function dragStart(px) {
+        dragging = true;
+        lastX = px;
+        startX = px;
+        moved = 0;
+      }
+      function dragMove(px) {
+        if (!dragging) return;
+        moved = Math.abs(px - startX);
+        if (
+          menu.style.display === "block" &&
+          !extras.classList.contains("open") &&
+          !settings.classList.contains("open")
+        )
+          setMenuPan(targetPan - ((px - lastX) / innerWidth) * 1.6);
+        if (playing && !camOpen)
+          officeWrap.style.left = -(px / innerWidth) * 30 + "%";
+        lastX = px;
+      }
+      function dragEnd() {
+        dragging = false;
+        if (
+          menu.style.display === "block" &&
+          !settings.classList.contains("open")
+        )
+          setMenuPan(targetPan < 0.5 ? 0 : 1);
+      }
+      document.addEventListener("mousedown", (e) => dragStart(e.clientX));
+      document.addEventListener("mouseup", dragEnd);
+      document.addEventListener("mousemove", (e) => dragMove(e.clientX));
+      document.addEventListener(
+        "touchstart",
+        (e) => dragStart(e.touches[0].clientX),
+        { passive: true }
+      );
+      document.addEventListener(
+        "touchmove",
+        (e) => {
+          if (settings.classList.contains("open")) return;
+          e.preventDefault();
+          dragMove(e.touches[0].clientX);
+        },
+        { passive: false }
+      );
+      document.addEventListener("touchend", dragEnd);
+      document.addEventListener("keydown", (e) => {
+        if (menu.style.display !== "block") return;
+        if (e.key === "ArrowRight") setMenuPan(1);
+        if (e.key === "ArrowLeft") setMenuPan(0);
+      });
+      let ep = 0,
+        di = 0,
+        power = 100,
+        hour = 0,
+        playing = false,
+        camOpen = false,
+        curCam = 0,
+        nightNum = 1,
+        pendingNight = 1,
+        limitedTimer = null,
+        dL = false,
+        dR = false,
+        lL = false,
+        lR = false,
+        brokenL = false,
+        brokenR = false,
+        timers = [];
+      const cams = [
+        "CAM 1A - BEACH",
+        "CAM 1B - TEMPLE",
+        "CAM 2 - POOL",
+        "CAM 3 - DOCK",
+        "CAM 4 - HALL",
+      ];
+      function drawCam() {
+        camName.textContent = cams[curCam];
+        document
+          .querySelectorAll("[data-cam]")
+          .forEach((b) => b.classList.toggle("on", +b.dataset.cam === curCam));
+        let h = "";
+        if (ep === curCam) h += '<img src="' + EP + '">';
+        if (di === curCam) h += '<img src="' + DI + '">';
+        camWho.innerHTML = h;
+      }
+      function usage() {
+        let u =
+          1 +
+          (dL ? 1 : 0) +
+          (dR ? 1 : 0) +
+          (camOpen ? 1 : 0) +
+          (lL || lR ? 1 : 0);
+        let e = document.getElementById("usage");
+        e.textContent = "▮".repeat(u);
+        e.style.color = u >= 4 ? "red" : u >= 3 ? "yellow" : "#7f7";
+        return u;
+      }
+      function refreshLights() {
+        imgLeft.style.display = lL && ep === 5 && !brokenL ? "block" : "none";
+        imgRight.style.display = lR && di === 5 && !brokenR ? "block" : "none";
+        eyesL.style.display =
+          ep === 5 && !dL && !(lL && !brokenL) ? "block" : "none";
+        eyesR.style.display =
+          di === 5 && !dR && !(lR && !brokenR) ? "block" : "none";
+      }
+      function gameOver(who) {
+        if (!playing) return;
+        playing = false;
+        timers.forEach(clearInterval);
+        camView.classList.remove("open");
+        camOpen = false;
+        blackout.style.display = "block";
+        heartbeat();
+        setTimeout(() => {
+          blackout.style.display = "none";
+          jump(who === "ep" ? EP : DI);
+          setTimeout(() => {
+            game.classList.remove("open");
+            game.style.display = "none";
+            end.style.display = "flex";
+            endText.innerHTML =
+              'GAME OVER<br><span style="font-size:20px;color:#f66">you died at ' +
+              (hour === 0 ? "12 AM" : hour + " AM") +
+              "</span>";
+          }, 1450);
+        }, 700);
+      }
+      function win() {
+        playing = false;
+        timers.forEach(clearInterval);
+        game.classList.remove("open");
+        game.style.display = "none";
+        end.style.display = "flex";
+        endText.innerHTML =
+          '7 AM<br><span style="font-size:24px;color:#7f7">YOU SURVIVED</span>';
+      }
+      function aiMove() {
+        if (!playing) return;
+        let s = 0.55 + nightNum * 0.1 + hour * 0.09;
+        if (ep < 5 && Math.random() < s) ep++;
+        if (di < 5 && Math.random() < s) di++;
+        if (hour >= 5 && Math.random() < 0.3) {
+          if (ep < 5) ep++;
+          if (di < 5) di++;
+        }
+        if (ep === 5 && dL) ep = Math.random() < 0.5 ? 1 : 2;
+        if (di === 5 && dR) di = Math.random() < 0.5 ? 1 : 2;
+        if (ep >= 3 || di >= 3) heartbeat();
+        refreshLights();
+        if (camOpen) drawCam();
+        let atk = hour >= 5 ? 1800 : 2400;
+        if (ep === 5)
+          setTimeout(() => {
+            if (playing && ep === 5 && !dL) gameOver("ep");
+          }, atk);
+        if (di === 5)
+          setTimeout(() => {
+            if (playing && di === 5 && !dR) gameOver("di");
+          }, atk);
+      }
+      function horrorEvent() {
+        if (!playing) return;
+        let r = Math.random();
+        if (r < 0.22) {
+          blackout.style.display = "block";
+          tone(60, 0.6, "sine", 0.5);
+          setTimeout(
+            () => (blackout.style.display = "none"),
+            500 + Math.random() * 900
+          );
+        } else if (r < 0.42) {
+          staticBoost = 3.5;
+          whisper();
+          setTimeout(() => (staticBoost = 1), 900);
+        } else if (r < 0.62) {
+          flash(Math.random() < 0.5 ? EP : DI, 260);
+        } else if (r < 0.74 && camOpen) {
+          signalLost.style.display = "flex";
+          tone(200, 0.5, "sawtooth", 0.3, 50);
+          setTimeout(() => (signalLost.style.display = "none"), 1600);
+        } else if (r < 0.86) {
+          if (Math.random() < 0.5) {
+            brokenL = true;
+            lightL.classList.add("broken");
+            lightL.textContent = "BROKEN";
+            setTimeout(() => {
+              brokenL = false;
+              lightL.classList.remove("broken");
+              lightL.textContent = "LIGHT";
+              refreshLights();
+            }, 4000);
+          } else {
+            brokenR = true;
+            lightR.classList.add("broken");
+            lightR.textContent = "BROKEN";
+            setTimeout(() => {
+              brokenR = false;
+              lightR.classList.remove("broken");
+              lightR.textContent = "LIGHT";
+              refreshLights();
+            }, 4000);
+          }
+          refreshLights();
+        } else {
+          posterL.style.filter = "grayscale(1) invert(1)";
+          posterR.style.filter = "grayscale(1) invert(1)";
+          setTimeout(() => {
+            posterL.style.filter = "";
+            posterR.style.filter = "";
+          }, 1400);
+        }
+      }
+      function leaveLimited() {
+        if (limited.style.display === "none") return;
+        clearTimeout(limitedTimer);
+        limited.classList.add("hide");
+        limited.classList.remove("open");
+        setTimeout(() => {
+          limited.style.display = "none";
+          startGame(pendingNight);
+        }, 550);
+      }
+      function showLimited(n) {
+        if (moved > 12) return;
+        pendingNight = n;
+        closeP();
+        menu.classList.remove("open");
+        setTimeout(() => (menu.style.display = "none"), 450);
+        limited.style.display = "flex";
+        limited.classList.remove("hide");
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => limited.classList.add("open"))
+        );
+        limitedTimer = setTimeout(leaveLimited, 3000);
+      }
+      function startGame(n) {
+        nightNum = n;
+        let e = document.getElementById("night");
+        e.style.display = "flex";
+        e.innerHTML =
+          '<div class="nightFace"><img src="' +
+          (Math.random() < 0.5 ? EP : DI) +
+          '"></div><div class="nightEyes">● ●</div><h1>12:00 AM</h1><div class="nightNum">Night ' +
+          n +
+          "</div>";
+        staticBoost = 3.2;
+        heartbeat();
+        setTimeout(heartbeat, 750);
+        setTimeout(heartbeat, 1500);
+        setTimeout(whisper, 1100);
+        tone(55, 2.4, "sine", 0.7, 38);
+        setTimeout(() => {
+          e.style.display = "none";
+          e.innerHTML = "";
+          staticBoost = 1;
+          game.style.display = "block";
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => game.classList.add("open"))
+          );
+          ep = 0;
+          di = 0;
+          power = 100;
+          hour = 0;
+          playing = true;
+          dL = dR = lL = lR = false;
+          brokenL = brokenR = false;
+          camOpen = false;
+          camView.classList.remove("open");
+          signalLost.style.display = "none";
+          shutL.classList.remove("closed");
+          shutR.classList.remove("closed");
+          doorL.classList.remove("on");
+          doorR.classList.remove("on");
+          lightL.textContent = "LIGHT";
+          lightR.textContent = "LIGHT";
+          nightHud.textContent = "Night " + n;
+          clock.textContent = "12 AM";
+          usage();
+          refreshLights();
+          showPhone("...hello?", 5000);
+          timers.forEach(clearInterval);
+          timers = [];
+          timers.push(setInterval(aiMove, 2700));
+          timers.push(setInterval(horrorEvent, 3800));
+          timers.push(
+            setInterval(() => {
+              hour++;
+              clock.textContent = hour + " AM";
+              beep(900);
+              if (hour === 5) showPhone("...", 4000);
+              if (hour >= 7) win();
+            }, 40000)
+          );
+          timers.push(
+            setInterval(() => {
+              power -= usage() * 0.3;
+              document.getElementById("power").textContent = Math.max(
+                0,
+                Math.floor(power)
+              );
+              if (power <= 0) gameOver(ep >= di ? "ep" : "di");
+            }, 1000)
+          );
+        }, 2800);
+      }
+      limited.onclick = leaveLimited;
+      warning.onclick = () => {
+        warning.classList.add("hide");
+        setTimeout(() => (warning.style.display = "none"), 650);
+        openMenu();
+        sound();
+      };
+      bNew.onclick = () => showLimited(1);
+      bCont.onclick = () => showLimited(2);
+      bExtra.onclick = () => {
+        if (moved <= 12) extras.classList.add("open");
+      };
+      bSound.onclick = () => {
+        if (moved <= 12) settings.classList.add("open");
+      };
+      back1.onclick = closeP;
+      back2.onclick = closeP;
+      document
+        .querySelectorAll(".card")
+        .forEach((card) => (card.onclick = () => jump(card.dataset.img)));
+      function fillSlider(s) {
+        s.style.setProperty("--fill", s.value + "%");
+      }
+      fillSlider(masterSlider);
+      masterSlider.oninput = () => {
+        masterVol = masterSlider.value / 100;
+        masterVal.textContent = masterSlider.value + "%";
+        fillSlider(masterSlider);
+        updateGain();
+      };
+      muteToggle.onchange = () => {
+        muted = muteToggle.checked;
+        updateGain();
+      };
+      doorL.onclick = () => {
+        if (!playing) return;
+        dL = !dL;
+        beep(dL ? 240 : 500);
+        doorL.classList.toggle("on", dL);
+        shutL.classList.toggle("closed", dL);
+        if (dL && ep === 5) ep = 1;
+        refreshLights();
+        usage();
+      };
+      doorR.onclick = () => {
+        if (!playing) return;
+        dR = !dR;
+        beep(dR ? 240 : 500);
+        doorR.classList.toggle("on", dR);
+        shutR.classList.toggle("closed", dR);
+        if (dR && di === 5) di = 1;
+        refreshLights();
+        usage();
+      };
+      lightL.onclick = () => {
+        if (brokenL) {
+          beep(150);
+          return;
+        }
+        lL = !lL;
+        beep(800);
+        lightL.classList.toggle("lightOn", lL);
+        refreshLights();
+        usage();
+      };
+      lightR.onclick = () => {
+        if (brokenR) {
+          beep(150);
+          return;
+        }
+        lR = !lR;
+        beep(800);
+        lightR.classList.toggle("lightOn", lR);
+        refreshLights();
+        usage();
+      };
+      camBar.onclick = () => {
+        if (!playing) return;
+        camOpen = !camOpen;
+        beep(1000);
+        camView.classList.toggle("open", camOpen);
+        camBar.textContent = camOpen ? "▼ CAMERAS ▼" : "▲ CAMERAS ▲";
+        if (camOpen) drawCam();
+        usage();
+      };
+      document.querySelectorAll("[data-cam]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            curCam = +b.dataset.cam;
+            beep(1100);
+            drawCam();
+          })
+      );
+      end.onclick = () => {
+        end.style.display = "none";
+        openMenu();
+      };
+    </script>
+  </body>
+</html>
